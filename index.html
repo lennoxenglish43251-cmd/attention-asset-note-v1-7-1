@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <!-- Updated theme-color to match bg-gray-50 (#f9fafb) so status bar blends in -->
+    <meta name="theme-color" content="#f9fafb" />
+    <meta name="description" content="Chronos - A pure frontend Lyubishchev Time Ledger" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json" />
+    
+    <!-- iOS Support -->
+    <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/23f1.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- Changed to default to prevent content overlap issues and ensure black text on light background -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Chronos" />
+
+    <title>Attention-Asset-Note</title>
+    
+    <!-- Global Error Trap -->
+    <script>
+      window.onerror = function(msg, src, lineno, colno, error) {
+        // Only show fatal errors if app hasn't mounted
+        var root = document.getElementById('root');
+        if (root && root.innerHTML.trim() === '') {
+           root.innerHTML = '<div style="padding:20px;color:red;font-family:sans-serif;text-align:center;margin-top:20vh;"><h3>Application Crash (Boot)</h3><p>' + msg + '</p><pre style="text-align:left;background:#eee;padding:10px;border-radius:8px;overflow:auto;">' + (error ? error.stack : '') + '</pre></div>';
+        }
+      };
+      // Polyfill for Recharts/Libs
+      window.process = { env: { NODE_ENV: 'production' } };
+      window.global = window;
+    </script>
+
+    <!-- Tailwind CSS (Runtime) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0f172a',
+              secondary: '#334155',
+              accent: '#3b82f6',
+              waste: '#ef4444',
+              routine: '#10b981',
+            },
+            animation: {
+              'bounce-small': 'bounce-small 0.3s infinite',
+            },
+            keyframes: {
+              'bounce-small': {
+                '0%, 100%': { transform: 'translateY(-2%)' },
+                '50%': { transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Mobile optimization */
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        -webkit-user-select: none;
+        user-select: none;
+        overscroll-behavior-y: none;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        /* Ensure background matches theme-color to avoid white flicker */
+        background-color: #f9fafb; 
+      }
+      /* Re-enable text selection for inputs */
+      input, textarea, [contenteditable] {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+
+      /* GLOBAL HIDDEN SCROLLBARS (For App-like feel) */
+      ::-webkit-scrollbar {
+        width: 0px;
+        height: 0px;
+        background: transparent;
+        display: none;
+      }
+      * {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      
+      /* Safe Area Utilities - Robust Definitions */
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 20px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 20px);
+      }
+      .mt-safe {
+        margin-top: env(safe-area-inset-top, 20px);
+      }
+      .mb-safe {
+        margin-bottom: env(safe-area-inset-bottom, 20px);
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "recharts": "https://esm.sh/recharts@^3.5.1?external=react,react-dom",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "react-dom/": "https://esm.sh/react-dom@18.2.0/",
+    "react": "https://esm.sh/react@18.2.0",
+    "react/": "https://esm.sh/react@18.2.0/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0?external=react",
+    "vite": "https://esm.sh/vite@^7.2.7",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.22.3?external=react,react-dom",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-50 text-slate-900 h-[100dvh] w-screen overflow-hidden">
+    <div id="root" class="h-full w-full"></div>
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>

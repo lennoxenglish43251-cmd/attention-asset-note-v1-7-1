@@ -1,0 +1,7 @@
+{
+  "name": "attention-asset-note-v1.6",
+  "description": "A pure frontend, offline-first time tracking application based on the Lyubishchev method. Features precision tracking, time-unit analysis, and AI-powered PDCA feedback.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
